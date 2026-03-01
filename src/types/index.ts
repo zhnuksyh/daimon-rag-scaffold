@@ -16,3 +16,14 @@ export interface DocumentChunk {
     metadata?: Record<string, unknown>;
     embedding?: number[];
 }
+
+export type UploadStatus = 'reading' | 'chunking' | 'embedding' | 'done' | 'error';
+
+export interface KBFile {
+    id: string;
+    name: string;
+    size: string;
+    date: string;
+    chunkCount: number;
+    status: UploadStatus;
+}

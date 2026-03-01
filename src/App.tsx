@@ -1,6 +1,7 @@
 import { ThemeProvider } from './contexts/ThemeContext';
 import { MainLayout } from './layouts/MainLayout';
 import { useChat } from './hooks/useChat';
+import { useKnowledgeBase } from './hooks/useKnowledgeBase';
 import { MessageList } from './components/chat/MessageList';
 import { ChatInput } from './components/chat/ChatInput';
 import { StatsGrid } from './components/kb/StatsGrid';
@@ -9,6 +10,8 @@ import { FileList } from './components/kb/FileList';
 
 function AppContent() {
   const { messages, isLoading, sendMessage, clearMessages } = useChat();
+  const { files, totalChunks, totalFiles, isProcessing, uploadFiles, deleteFile } =
+    useKnowledgeBase();
 
   const chatView = (
     <>
@@ -28,9 +31,9 @@ function AppContent() {
             Manage your documents and vector embeddings in Supabase.
           </p>
         </div>
-        <StatsGrid />
-        <FileUploader />
-        <FileList />
+        <StatsGrid totalChunks={totalChunks} totalFiles={totalFiles} />
+        <FileUploader onUpload={uploadFiles} isProcessing={isProcessing} />
+        <FileList files={files} onDelete={deleteFile} />
       </div>
     </div>
   );
