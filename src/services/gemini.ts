@@ -35,6 +35,8 @@ export async function generateCompletion(
 ): Promise<string> {
     if (!genAI) {
         console.warn('[gemini] API key not set — returning simulated response.');
+        // Artificial delay to allow UI loading states (spinners, typing indicators) to be visible
+        await new Promise((resolve) => setTimeout(resolve, 1500));
         return `I've retrieved relevant context from your document_chunks table. Based on that information, ${prompt.split(' ').slice(0, 3).join(' ')} seems to be related to the core concepts discussed in your uploaded files.`;
     }
 
