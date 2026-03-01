@@ -27,3 +27,11 @@ export interface KBFile {
     chunkCount: number;
     status: UploadStatus;
 }
+
+export interface Thread {
+    id: string;
+    title: string;
+    messages: Message[];
+    createdAt: string;
+    updatedAt: string;
+}

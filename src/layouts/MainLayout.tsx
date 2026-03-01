@@ -3,16 +3,31 @@ import { PanelLeft, Moon, Sun } from 'lucide-react';
 import { Sidebar } from '../components/navigation/Sidebar';
 import { useTheme } from '../contexts/ThemeContext';
 import { APP_NAME, APP_VERSION } from '../constants';
+import type { Thread } from '../types';
 
 interface MainLayoutProps {
   chatView: ReactNode;
   kbView: ReactNode;
+  settingsView: ReactNode;
   onNewChat: () => void;
+  threads: Thread[];
+  activeThreadId: string | null;
+  onSwitchThread: (id: string) => void;
+  onDeleteThread: (id: string) => void;
 }
 
-export function MainLayout({ chatView, kbView, onNewChat }: MainLayoutProps) {
+export function MainLayout({
+  chatView,
+  kbView,
+  settingsView,
+  onNewChat,
+  threads,
+  activeThreadId,
+  onSwitchThread,
+  onDeleteThread,
+}: MainLayoutProps) {
   const [isSidebarOpen, setSidebarOpen] = useState(true);
-  const [activeTab, setActiveTab] = useState<'chat' | 'kb'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'kb' | 'settings'>('chat');
   const { isDarkMode, toggleTheme } = useTheme();
 
   return (
@@ -26,6 +41,13 @@ export function MainLayout({ chatView, kbView, onNewChat }: MainLayoutProps) {
           onNewChat();
           setActiveTab('chat');
         }}
+        threads={threads}
+        activeThreadId={activeThreadId}
+        onSwitchThread={(id) => {
+          onSwitchThread(id);
+          setActiveTab('chat');
+        }}
+        onDeleteThread={onDeleteThread}
       />
 
       {/* Main Content */}
@@ -58,7 +80,9 @@ export function MainLayout({ chatView, kbView, onNewChat }: MainLayoutProps) {
         </header>
 
         {/* Content Area */}
-        {activeTab === 'chat' ? chatView : kbView}
+        {activeTab === 'chat' && chatView}
+        {activeTab === 'kb' && kbView}
+        {activeTab === 'settings' && settingsView}
       </main>
     </div>
   );
