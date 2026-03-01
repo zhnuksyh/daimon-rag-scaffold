@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+/* Base Styles */
+body {
+  font-family: var(--font-poppins);
+  background-color: #ffffff;
+  color: #0d0d0d;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode */
+.dark body,
+.dark {
+  background-color: #171717;
+  color: #ececec;
+}
+
+.dark .glass-effect {
+  background: rgba(23, 23, 23, 0.85);
+}
+
+/* Custom Scrollbar */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.dark .chat-container::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Glass Effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+/* Textarea Auto-expand */
+textarea {
+  field-sizing: content;
+  min-height: 44px;
+  max-height: 200px;
+}
